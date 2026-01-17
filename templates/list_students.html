@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Students List</h2>
+
+<!-- #filter form -->
+<form action="" method="get">
+    <label>Filter by Course:</label>
+    <select name="course">
+        <option value="">All Courses</option>
+        {% for c in courses %}
+            <option value="{{ c }}" {% if selected_course == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<br>
+
+<!-- Students Table -->
+ <table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Age</th>
+        <th>Date JOined</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.course }}</td>
+        <td>{{ s.age }}</td>
+        <td>{{ s.date_joined.strftime("%Y-%m-%d") }}</td>
+        <td>
+            <a href=""></a>
+            <a href=""></a>
+        </td>
+    </tr>
+    {% endfor %}
+ </table>
+
+ {% endblock %}
